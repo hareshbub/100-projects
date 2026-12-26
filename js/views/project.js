@@ -202,7 +202,7 @@
               { label: project.title }
             ]) +
             '<div class="project-head-main">' +
-              '<p class="eyebrow eyebrow--light"><span class="dept-swatch" aria-hidden="true"></span> Project ' + project.number + ' of 100 · <a class="eyebrow-link" href="#/departments/' + esc(dept.id) + '">' + esc(dept.name) + '</a></p>' +
+              '<p class="eyebrow eyebrow--light"><span class="dept-swatch" aria-hidden="true"></span><span class="eyebrow-text">Project ' + project.number + ' of 100 · <a class="eyebrow-link" href="#/departments/' + esc(dept.id) + '">' + esc(dept.name) + '</a></span></p>' +
               '<h1 class="page-title project-title" id="project-title">' + esc(project.title) + '</h1>' +
               '<p class="page-lede">' + esc(project.statement) + '</p>' +
               '<ul class="project-facts" aria-label="Project facts">' +

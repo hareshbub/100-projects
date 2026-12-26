@@ -4,7 +4,7 @@
 
 100 Projects is a static, framework-oriented exploration platform for students and early learners. It holds **10 departments × 10 projects = 100 project briefs**. Each brief is a complete, self-contained challenge with a plain-language introduction, an "Explain Like I'm Five" walkthrough, learning outcomes, six capability cards, a scope boundary, a recommended stack, and a unique, copy-ready **AI mentor prompt** built from an 11-section template.
 
-The interface pairs a premium editorial landing page with a dashboard-style workspace. Its visual language — **Deep Midnight Navy, Radiant Warm Gold, Horizon Sage, Crisp Alabaster and Charcoal Slate** — combines serif display headlines, geometric sans UI labels, hairline grids, pill navigation and minimalist horizon / compass / sun line-art.
+The interface is a **one-page dashboard with a Swiss + glassmorphism** visual language. A centred editorial intro — giant geometric type, orbit line-work and a frosted stats capsule — opens the home page, then the page becomes a full working dashboard: four live KPI cards, ten department modules, a three-step workflow rail, quick-access tiles and a closing self-assessment band. The palette stays **Deep Midnight Navy, Radiant Warm Gold, Horizon Sage, Crisp Alabaster and Charcoal Slate**, now applied through an International Typographic Style grid, heavy sans display type, mono indices and translucent frosted-glass panels. Inner pages share the same system: a floating frosted capsule header on the home page, a floating navy glass sidebar in the workspace, glass page headers and hairline-grid backgrounds.
 
 The platform is a field guide: it gives you the brief and the mentor prompt. The student still plans, builds and demonstrates the project.
 
@@ -36,7 +36,7 @@ The app is a hash-routed single page; every view is deep-linkable and reload-saf
 
 | Route | What it shows |
 | --- | --- |
-| `#/overview` (also `/`) | Editorial landing: navy hero with horizon/compass motif, catalogue stats, three-step method, all 10 departments with completion state and progress, self-assessment call to action |
+| `#/overview` (also `/`) | One-page dashboard: centred Swiss-style intro (orbit motif, frosted stats capsule, live progress), then KPI row, all 10 department modules with completion state, workflow rail, quick-access tiles and self-assessment CTA |
 | `#/departments` | Directory of all 10 departments |
 | `#/departments/<dept>` | One department and its exactly 10 project cards |
 | `#/projects` | Search, filter and sort across all 100 projects (`?q=&dept=&difficulty=&status=&sort=`) |
@@ -99,7 +99,7 @@ Any other pair still gets a generic blend ("Dept A × Dept B") with one starter 
 ```
 100-projects/
 ├── index.html              App shell (landing header + workspace sidebar/topbar), dialogs, script load order
-├── styles.css              "Mastery & Future Hope" design system and responsive layout
+├── styles.css              Swiss + glassmorphism design system and responsive layout
 ├── README.md
 ├── assets/
 │   └── favicon.svg         Navy / gold compass mark
@@ -137,7 +137,7 @@ Any other pair still gets a generic blend ("Dept A × Dept B") with one starter 
 - **Prompts are generated, not stored.** `js/prompt.js` blends the 11-section mentor template with each project's own fields (analogy, brief, goal, concepts, stack, scope, checks, safeguard, showcase, next steps), so the prompt can never drift from the brief. The prompt includes a "If I paste only this prompt…" header and asks the AI mentor to work one step at a time, verify understanding, enforce scope and refuse to do the work for the learner.
 - **State layer** in `js/core.js` exposes `getState`, `setStatus`, `saveReflection`, `rateInterest`, `clearInterests`, `resetProgress` and derived stats. Views never touch `localStorage` directly.
 - **Accessibility:** semantic landmarks and a single `h1` per view, skip link, focus management on route change and dialogs, labelled controls, `aria-pressed` / `aria-expanded` / `aria-current`, keyboard-operable dialogs (native `<dialog>` with Escape + backdrop cancel), live regions for status/toasts, and progress bars with ARIA values.
-- **Shell & navigation:** the overview uses a sticky alabaster header with horizontal pill navigation; every inner view switches to a dashboard workspace with a fixed navy left sidebar, a sticky top bar (context label, quick search, overall progress) and a footer. At ≤1040 px the sidebar collapses into an off-canvas navy drawer with scrim, Escape/outside-click close and focus return; the top bar keeps quick search and overall progress.
+- **Shell & navigation:** the overview uses a floating frosted-glass capsule header with pill navigation on desktop; every inner view switches to a workspace with a floating navy glass sidebar, a frosted sticky top bar (context label, quick search, overall progress) and a deep navy gridded footer. At ≤1040 px the sidebar collapses into an off-canvas frosted navy drawer with scrim, Escape/outside-click close and focus return; the small-screen header is a compact solid bar (kept opaque so the fixed drawer stays correctly positioned) and the top bar keeps quick search and overall progress.
 - **Quick search:** the workspace top bar (and `/` anywhere in the workspace) focuses a search field that jumps to `#/projects?q=…`, wired into the same search/filter engine as the All Projects page.
 - **Visual tokens:** `js/core.js` exposes `App.deptAccent(dept)` so each department's catalogue accent is harmonised with the navy / gold / sage palette, while the raw catalogue data stays untouched.
 - **Responsive:** tested at 1440, 1024, 768 and 390 px with no horizontal overflow; long prompt text wraps inside a scrollable message bubble, and the tracking panel moves above the brief on single-column layouts.
